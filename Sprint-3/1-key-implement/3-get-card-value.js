@@ -15,6 +15,7 @@ function getCardValue(card) {
     if (!isNaN(rank)) return Number(rank);  // Convert numeric rank to a number
     // isNaN(rank) checks if the rank is not a number, so !isNaN(rank) means rank is a valid number.
     // Number(rank) converts the string "5" into the actual number 5
+    if (["J", "Q", "K"].includes(rank)) return 10;  // Face cards are worth 10
 }
 
 // You need to write assertions for your function to check it works in different cases
@@ -46,6 +47,8 @@ assertEquals(fiveofHearts, 5);
 // Given a card with a rank of "10," "J," "Q," or "K",
 // When the function is called with such a card,
 // Then it should return the value 10, as these cards are worth 10 points each in blackjack.
+const kingOfClubs = getCardValue("K♣");
+assertEquals(kingOfClubs, 10);
 
 // Handle Ace (A):
 // Given a card with a rank of "A",
