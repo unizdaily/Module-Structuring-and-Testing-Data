@@ -18,6 +18,8 @@ function getAngleType(angle) {
    if (angle === 180) return "Straight angle";
    /* Case 4: angles exactly equal to 180 degrees are straight angles,
       so I return "Straight angle". */
+   if (angle > 180 && angle < 360) return "Reflex angle";
+   // Case 5: angles greater than 180 degrees and less than 360 degrees are reflex angles,
 }
 
 // we're going to use this helper function to make our assertions easier to read
@@ -66,3 +68,5 @@ assertEquals(straight, "Straight angle");
 // When the angle is greater than 180 degrees and less than 360 degrees,
 // Then the function should return "Reflex angle"
 // ====> write your test here, and then add a line to pass the test in the function above
+const reflex = getAngleType(270);
+assertEquals(reflex, "Reflex angle");
