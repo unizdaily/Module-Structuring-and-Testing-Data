@@ -12,6 +12,10 @@ function getAngleType(angle) {
    // read to the end, complete line 36, then pass your test here
    if (angle < 90) return "Acute angle";
    // Case 2: angles less than 90 degrees are acute angles, so I return "Acute angle".
+   if (angle > 90 && angle < 180) return "Obtuse angle";
+   /* Case 3: angles greater than 90 degrees and less than 180 degrees are obtuse angles,
+      so I return "Obtuse angle". */
+  
 }
 
 // we're going to use this helper function to make our assertions easier to read
@@ -46,6 +50,8 @@ assertEquals(acute, "Acute angle");
 // Then the function should return "Obtuse angle"
 const obtuse = getAngleType(120);
 // ====> write your test here, and then add a line to pass the test in the function above
+assertEquals(obtuse, "Obtuse angle");
+
 
 // Case 4: Identify Straight Angles:
 // When the angle is exactly 180 degrees,
