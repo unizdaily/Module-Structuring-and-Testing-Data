@@ -10,6 +10,8 @@
 function getAngleType(angle) {
    if (angle === 90) return "Right angle";
    // read to the end, complete line 36, then pass your test here
+   if (angle < 90) return "Acute angle";
+   // Case 2: angles less than 90 degrees are acute angles, so I return "Acute angle".
 }
 
 // we're going to use this helper function to make our assertions easier to read
@@ -27,7 +29,7 @@ function assertEquals(actualOutput, targetOutput) {
 // When the function getAngleType is called with this angle,
 // Then it should:
 
-// Case 1: Identify Right Angles:
+// Case 1: Identify Right Angles: 
 // When the angle is exactly 90 degrees,
 // Then the function should return "Right angle"
 const right = getAngleType(90);
