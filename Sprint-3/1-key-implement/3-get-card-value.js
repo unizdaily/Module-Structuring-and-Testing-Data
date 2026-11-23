@@ -12,6 +12,9 @@ function getCardValue(card) {
     // card.slice(0, -1) takes the substring of card from index 0 to the second-to-last character (not including the last character).
     // This effectively removes the suit emoji from the card string, leaving only the rank (e.g., "A", "10", "5", etc.).
     if (rank === "A") return 11;
+    if (!isNaN(rank)) return Number(rank);  // Convert numeric rank to a number
+    // isNaN(rank) checks if the rank is not a number, so !isNaN(rank) means rank is a valid number.
+    // Number(rank) converts the string "5" into the actual number 5
 }
 
 // You need to write assertions for your function to check it works in different cases
@@ -37,6 +40,7 @@ assertEquals(aceofSpades, 11);
 // Then it should return the numeric value corresponding to the rank (e.g., "5" should return 5).
 const fiveofHearts = getCardValue("5♥");
 // ====> write your test here, and then add a line to pass the test in the function above
+assertEquals(fiveofHearts, 5);
 
 // Handle Face Cards (J, Q, K):
 // Given a card with a rank of "10," "J," "Q," or "K",
