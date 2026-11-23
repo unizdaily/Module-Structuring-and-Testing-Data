@@ -57,3 +57,12 @@ assertEquals(equalFraction, false);
 
 // Stretch:
 // What other scenarios could you test for?
+
+// Stretch: zero numerator, 0 is less than any positive denominator, so it's a proper fraction
+const zeroNumerator = isProperFraction(0, 5);
+assertEquals(zeroNumerator, true);
+
+/* Stretch: zero denominator, mathematically undefined (division by zero), but with the current 
+logic it returns false since abs(3) is not less than abs(0) */
+const zeroDenominator = isProperFraction(3, 0);
+assertEquals(zeroDenominator, false);
