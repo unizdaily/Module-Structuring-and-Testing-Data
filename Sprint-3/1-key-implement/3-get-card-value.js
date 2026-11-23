@@ -8,6 +8,9 @@
 // write one test at a time, and make it pass, build your solution up methodically
 // just make one change at a time -- don't rush -- programmers are deep and careful thinkers
 function getCardValue(card) {
+    const rank = card.slice(0, -1);  // Extract the rank by removing the last character (suit)
+    // card.slice(0, -1) takes the substring of card from index 0 to the second-to-last character (not including the last character).
+    // This effectively removes the suit emoji from the card string, leaving only the rank (e.g., "A", "10", "5", etc.).
     if (rank === "A") return 11;
 }
 
