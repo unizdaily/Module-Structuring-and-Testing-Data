@@ -52,6 +52,8 @@ assertEquals(negativeFraction, true);
 // Explanation: The fraction 3/3 is not a proper fraction because the numerator is equal to the denominator. The function should return false.
 const equalFraction = isProperFraction(3, 3);
 // ====> complete with your assertion
+assertEquals(equalFraction, false);
+// Case 4: 3 is not less than 3, so the function returns false (equal numerator and denominator is not a proper fraction)
 
 // Stretch:
 // What other scenarios could you test for?
