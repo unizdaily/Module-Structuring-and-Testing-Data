@@ -9,6 +9,8 @@
 
 function isProperFraction(numerator, denominator) {
     if (numerator < denominator) return true;
+  // case 2: if the numerator is not less than the dominator, it's not a proper fraction.
+    return false;
 }
 
 // here's our helper again
