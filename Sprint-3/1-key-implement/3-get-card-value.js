@@ -16,6 +16,7 @@ function getCardValue(card) {
     // isNaN(rank) checks if the rank is not a number, so !isNaN(rank) means rank is a valid number.
     // Number(rank) converts the string "5" into the actual number 5
     if (["J", "Q", "K"].includes(rank)) return 10;  // Face cards are worth 10
+    throw new Error("Invalid card rank.");  // anything else is not a valid rank
 }
 
 // You need to write assertions for your function to check it works in different cases
@@ -59,3 +60,12 @@ assertEquals(kingOfClubs, 10);
 // Given a card with an invalid rank (neither a number nor a recognized face card),
 // When the function is called with such a card,
 // Then it should throw an error indicating "Invalid card rank."
+try {
+  getCardValue("Z♠");
+  console.assert(false, "Expected an error to be thrown for invalid card rank");
+} catch (error) {
+  assertEquals(error.message, "Invalid card rank.");
+}
+// Since getCardValue should throw rather than return a value for invalid ranks,
+// I use try/catch: if no error is thrown, the assertion below fails;
+// if one is thrown, we check its message matches the expected text.
