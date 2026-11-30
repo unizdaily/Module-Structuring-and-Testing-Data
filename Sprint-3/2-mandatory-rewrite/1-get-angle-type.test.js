@@ -17,8 +17,13 @@ test("should identify acute angles (less than 90°)", () => {
 });
 
 // Case 3: Identify Obtuse Angles:
-// When the angle is greater than 90 degrees and less than 180 degrees,
-// Then the function should return "Obtuse angle"
+// I check that angles between 90 and 180 degrees return "Obtuse angle".
+// I test one just above 90, one in the middle, and one just below 180.
+test("should identify obtuse angles (between 90° and 180°)", () => {
+  expect(getAngleType(91)).toEqual("Obtuse angle");
+  expect(getAngleType(120)).toEqual("Obtuse angle");
+  expect(getAngleType(179)).toEqual("Obtuse angle");
+});
 
 // Case 4: Identify Straight Angles:
 // When the angle is exactly 180 degrees,
