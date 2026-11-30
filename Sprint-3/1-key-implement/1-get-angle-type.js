@@ -10,16 +10,17 @@
 function getAngleType(angle) {
    if (angle === 90) return "Right angle";
    // read to the end, complete line 36, then pass your test here
-   if (angle < 90) return "Acute angle";
    // Case 2: angles less than 90 degrees are acute angles, so I return "Acute angle".
-   if (angle > 90 && angle < 180) return "Obtuse angle";
+   if (angle < 90) return "Acute angle";
    /* Case 3: angles greater than 90 degrees and less than 180 degrees are obtuse angles,
       so I return "Obtuse angle". */
-   if (angle === 180) return "Straight angle";
-   /* Case 4: angles exactly equal to 180 degrees are straight angles,
+   if (angle > 90 && angle < 180) return "Obtuse angle";
+    /* Case 4: angles exactly equal to 180 degrees are straight angles,
       so I return "Straight angle". */
+   if (angle === 180) return "Straight angle";
+  /* Case 5: angles greater than 180 degrees and less than 360 degrees are reflex angles,
+      so I return "Reflex angle". */
    if (angle > 180 && angle < 360) return "Reflex angle";
-   // Case 5: angles greater than 180 degrees and less than 360 degrees are reflex angles,
 }
 
 // we're going to use this helper function to make our assertions easier to read
