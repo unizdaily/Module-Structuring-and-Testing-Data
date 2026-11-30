@@ -40,8 +40,14 @@ test("password without a lowercase letter is invalid", () => {
     expect(isValidPassword("ABC1!")).toEqual(false);
 });
 
-
 // I check that a password with no number is not valid.
 test("password without a number is invalid", () => {
     expect(isValidPassword("Abcd!")).toEqual(false);
+});
+
+// I check that a password with no allowed symbol is not valid.
+// "@" is not on the allowed list, so "Abcd1@" should also be invalid.
+test("password without an allowed symbol is invalid", () => {
+    expect(isValidPassword("Abcd1")).toEqual(false);
+    expect(isValidPassword("Abcd1@")).toEqual(false);
 });
