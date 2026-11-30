@@ -6,6 +6,14 @@ test("should return 11 for Ace of Spades", () => {
     });
 
 // Case 2: Handle Number Cards (2-10):
+// I check that number cards return their number value.
+// I test the lowest (2), a middle one (5), and the highest (10).
+test("should return the number value for number cards (2-10)", () => {
+  expect(getCardValue("2♥")).toEqual(2);
+  expect(getCardValue("5♥")).toEqual(5);
+  expect(getCardValue("10♦")).toEqual(10);
+});
+
 // Case 3: Handle Face Cards (J, Q, K):
 // Case 4: Handle Ace (A):
 // Case 5: Handle Invalid Cards:
