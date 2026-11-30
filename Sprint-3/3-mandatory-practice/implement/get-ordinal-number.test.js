@@ -39,3 +39,13 @@ test("should use the last digit for numbers like 21, 22 and 23", () => {
     expect(getOrdinalNumber(23)).toEqual("23rd");
     expect(getOrdinalNumber(101)).toEqual("101st");
   });
+
+
+// Case 6: I check that 11, 12 and 13 are exceptions and end in "th".
+// I also check 111, because the same rule applies to the last two digits.
+test("should return 'th' for 11, 12 and 13", () => {
+    expect(getOrdinalNumber(11)).toEqual("11th");
+    expect(getOrdinalNumber(12)).toEqual("12th");
+    expect(getOrdinalNumber(13)).toEqual("13th");
+    expect(getOrdinalNumber(111)).toEqual("111th");
+  });
