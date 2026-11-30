@@ -26,8 +26,11 @@ test("should identify obtuse angles (between 90° and 180°)", () => {
 });
 
 // Case 4: Identify Straight Angles:
-// When the angle is exactly 180 degrees,
-// Then the function should return "Straight angle"
+// I check that exactly 180 degrees returns "Straight angle".
+// Only one value can be a straight angle, so I test just 180.
+test("should identify straight angle (180°)", () => {
+  expect(getAngleType(180)).toEqual("Straight angle");
+});
 
 // Case 5: Identify Reflex Angles:
 // When the angle is greater than 180 degrees and less than 360 degrees,
