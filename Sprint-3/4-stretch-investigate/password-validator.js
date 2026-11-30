@@ -3,6 +3,8 @@ function passwordValidator(password) {
     if (password.length < 5) return false;
     // Rule 2: /[A-Z]/ means "any capital letter". If there isn't one, it's not valid.
     if (!/[A-Z]/.test(password)) return false;
+    // Rule 3: /[a-z]/ means "any small letter". If there isn't one, it's not valid.
+    if (!/[a-z]/.test(password)) return false;
     // If it passed every check, the password is valid.
     return true;
 }
