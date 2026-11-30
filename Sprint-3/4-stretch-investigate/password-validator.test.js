@@ -34,3 +34,8 @@ test("password with fewer than 5 characters is invalid", () => {
 test("password without an uppercase letter is invalid", () => {
     expect(isValidPassword("abc1!")).toEqual(false);
 });
+
+// I check that a password with no lowercase letter is not valid.
+test("password without a lowercase letter is invalid", () => {
+    expect(isValidPassword("ABC1!")).toEqual(false);
+});
