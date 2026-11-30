@@ -33,3 +33,9 @@ test("should return 11 for an Ace of any suit", () => {
   });
 
 // Case 5: Handle Invalid Cards:
+// I check that an invalid rank throws an error.
+// I wrap the call in () => so Jest can run it and catch the error itself.
+test("should throw an error for an invalid card rank", () => {
+    expect(() => getCardValue("Z♠")).toThrow("Invalid card rank.");
+    expect(() => getCardValue("B♥")).toThrow("Invalid card rank.");
+  });
