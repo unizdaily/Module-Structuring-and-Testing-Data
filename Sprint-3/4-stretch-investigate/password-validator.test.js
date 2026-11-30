@@ -39,3 +39,9 @@ test("password without an uppercase letter is invalid", () => {
 test("password without a lowercase letter is invalid", () => {
     expect(isValidPassword("ABC1!")).toEqual(false);
 });
+
+
+// I check that a password with no number is not valid.
+test("password without a number is invalid", () => {
+    expect(isValidPassword("Abcd!")).toEqual(false);
+});
