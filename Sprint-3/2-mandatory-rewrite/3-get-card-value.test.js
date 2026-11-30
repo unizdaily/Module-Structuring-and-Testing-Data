@@ -22,6 +22,14 @@ test("should return 10 for face cards (J, Q, K)", () => {
     expect(getCardValue("Q♦")).toEqual(10);
     expect(getCardValue("K♠")).toEqual(10);
   });
-  
+
 // Case 4: Handle Ace (A):
+// I check that an Ace is worth 11 whatever the suit.
+// The first test already covers A♠, so I test the other three suits here.
+test("should return 11 for an Ace of any suit", () => {
+    expect(getCardValue("A♥")).toEqual(11);
+    expect(getCardValue("A♦")).toEqual(11);
+    expect(getCardValue("A♣")).toEqual(11);
+  });
+
 // Case 5: Handle Invalid Cards:
