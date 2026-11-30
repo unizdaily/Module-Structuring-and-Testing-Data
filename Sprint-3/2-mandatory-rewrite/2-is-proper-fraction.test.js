@@ -20,3 +20,14 @@ test("should return true for a negative proper fraction", () => {
 test("should return false when numerator and denominator are equal", () => {
   expect(isProperFraction(3, 3)).toEqual(false);
 });
+
+// Stretch: I check that a zero numerator returns true, because 0 is less than 5.
+test("should return true when the numerator is zero", () => {
+  expect(isProperFraction(0, 5)).toEqual(true);
+});
+
+// Stretch: I check that a zero denominator returns false.
+// 3/0 is undefined in maths, and 3 is not less than 0, so my function returns false.
+test("should return false when the denominator is zero", () => {
+  expect(isProperFraction(3, 0)).toEqual(false);
+});
