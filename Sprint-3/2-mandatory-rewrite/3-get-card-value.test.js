@@ -15,5 +15,13 @@ test("should return the number value for number cards (2-10)", () => {
 });
 
 // Case 3: Handle Face Cards (J, Q, K):
+// I check that face cards (J, Q, K) are all worth 10.
+// I test each one, with a different suit each time.
+test("should return 10 for face cards (J, Q, K)", () => {
+    expect(getCardValue("J♣")).toEqual(10);
+    expect(getCardValue("Q♦")).toEqual(10);
+    expect(getCardValue("K♠")).toEqual(10);
+  });
+  
 // Case 4: Handle Ace (A):
 // Case 5: Handle Invalid Cards:
