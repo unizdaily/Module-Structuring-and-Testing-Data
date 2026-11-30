@@ -51,3 +51,15 @@ test("password without an allowed symbol is invalid", () => {
     expect(isValidPassword("Abcd1")).toEqual(false);
     expect(isValidPassword("Abcd1@")).toEqual(false);
 });
+
+// I check that a password used before is not valid, even if it passes every other rule.
+test("password that was used before is invalid", () => {
+    const previousPasswords = ["Abc1!", "Xyz9#"];
+    expect(isValidPassword("Abc1!", previousPasswords)).toEqual(false);
+});
+  
+// I check that a new password that isn't in the list is still valid.
+  test("new password that was not used before is valid", () => {
+    const previousPasswords = ["Abc1!", "Xyz9#"];
+    expect(isValidPassword("New2$", previousPasswords)).toEqual(true);
+  });
