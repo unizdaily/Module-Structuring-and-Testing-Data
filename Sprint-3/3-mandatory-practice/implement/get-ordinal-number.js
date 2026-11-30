@@ -1,5 +1,8 @@
 function getOrdinalNumber(num) {
- return "1st";
-}
+    // If the number is 1, I add "st".
+    if (num === 1) return num + "st";
+    // If the number is 2, I add "nd".
+    if (num === 2) return num + "nd";
+  }
 
 module.exports = getOrdinalNumber;
