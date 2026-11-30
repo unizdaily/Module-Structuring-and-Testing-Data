@@ -5,6 +5,8 @@ function getOrdinalNumber(num) {
     if (num === 2) return num + "nd";
       // If the number is 3, I add "rd".
     if (num === 3) return num + "rd";
+    // For every other number, I add "th".
+    return num + "th";
   }
 
 module.exports = getOrdinalNumber;
