@@ -38,3 +38,7 @@ test("should return an empty string when count is 0", () => {
 // Given a target string str and a negative integer count,
 // When the repeat function is called with these inputs,
 // Then it should throw an error or return an appropriate error message, as negative counts are not valid.
+// I check that a negative count throws an error, because you can't repeat something -1 times.
+test("should throw an error when count is negative", () => {
+    expect(() => repeat("hello", -1)).toThrow("Count must not be negative");
+    });
