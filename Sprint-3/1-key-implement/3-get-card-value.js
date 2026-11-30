@@ -8,7 +8,15 @@
 // write one test at a time, and make it pass, build your solution up methodically
 // just make one change at a time -- don't rush -- programmers are deep and careful thinkers
 function getCardValue(card) {
+    const rank = card.slice(0, -1);  // Extract the rank by removing the last character (suit)
+    // card.slice(0, -1) takes the substring of card from index 0 to the second-to-last character (not including the last character).
+    // This effectively removes the suit emoji from the card string, leaving only the rank (e.g., "A", "10", "5", etc.).
     if (rank === "A") return 11;
+    if (!isNaN(rank)) return Number(rank);  // Convert numeric rank to a number
+    // isNaN(rank) checks if the rank is not a number, so !isNaN(rank) means rank is a valid number.
+    // Number(rank) converts the string "5" into the actual number 5
+    if (["J", "Q", "K"].includes(rank)) return 10;  // Face cards are worth 10
+    throw new Error("Invalid card rank.");  // anything else is not a valid rank
 }
 
 // You need to write assertions for your function to check it works in different cases
@@ -34,11 +42,14 @@ assertEquals(aceofSpades, 11);
 // Then it should return the numeric value corresponding to the rank (e.g., "5" should return 5).
 const fiveofHearts = getCardValue("5♥");
 // ====> write your test here, and then add a line to pass the test in the function above
+assertEquals(fiveofHearts, 5);
 
 // Handle Face Cards (J, Q, K):
 // Given a card with a rank of "10," "J," "Q," or "K",
 // When the function is called with such a card,
 // Then it should return the value 10, as these cards are worth 10 points each in blackjack.
+const kingOfClubs = getCardValue("K♣");
+assertEquals(kingOfClubs, 10);
 
 // Handle Ace (A):
 // Given a card with a rank of "A",
@@ -49,3 +60,12 @@ const fiveofHearts = getCardValue("5♥");
 // Given a card with an invalid rank (neither a number nor a recognized face card),
 // When the function is called with such a card,
 // Then it should throw an error indicating "Invalid card rank."
+try {
+  getCardValue("Z♠");
+  console.assert(false, "Expected an error to be thrown for invalid card rank");
+} catch (error) {
+  assertEquals(error.message, "Invalid card rank.");
+}
+// Since getCardValue should throw rather than return a value for invalid ranks,
+// I use try/catch: if no error is thrown, the assertion below fails;
+// if one is thrown, we check its message matches the expected text.

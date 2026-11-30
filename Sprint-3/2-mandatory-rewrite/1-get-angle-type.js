@@ -1,7 +1,15 @@
+// I copied my completed function from 1-key-implement so Jest can test it here.
 function getAngleType(angle) {
+  // Case 1: an angle of exactly 90 degrees is a right angle.
   if (angle === 90) return "Right angle";
-  // replace with your completed function from key-implement
-
+  // Case 2: angles less than 90 degrees are acute angles.
+  if (angle < 90) return "Acute angle";
+  // Case 3: angles greater than 90 and less than 180 degrees are obtuse angles.
+  if (angle > 90 && angle < 180) return "Obtuse angle";
+  // Case 4: an angle of exactly 180 degrees is a straight angle.
+  if (angle === 180) return "Straight angle";
+  // Case 5: angles greater than 180 and less than 360 degrees are reflex angles.
+  if (angle > 180 && angle < 360) return "Reflex angle";
 }
 
 
