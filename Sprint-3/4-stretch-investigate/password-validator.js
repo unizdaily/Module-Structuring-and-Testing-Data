@@ -7,6 +7,8 @@ function passwordValidator(password) {
     if (!/[a-z]/.test(password)) return false;
     // Rule 4: /[0-9]/ means "any digit". If there isn't one, it's not valid.
     if (!/[0-9]/.test(password)) return false;
+    // Rule 5: /[!#$%.*&]/ means "any one of these symbols". If there isn't one, it's not valid.
+    if (!/[!#$%.*&]/.test(password)) return false;
     // If it passed every check, the password is valid.
     return true;
 }
