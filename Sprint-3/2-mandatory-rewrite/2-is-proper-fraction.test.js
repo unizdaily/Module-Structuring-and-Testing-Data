@@ -15,4 +15,8 @@ test("should return true for a negative proper fraction", () => {
   expect(isProperFraction(-4, 7)).toEqual(true);
 });
 
-// Case 4: Identify Equal Numerator and Denominator:
+// Case 4: I check that when the numerator equals the denominator, it returns false.
+// 3/3 equals 1 whole, so it is not a proper fraction.
+test("should return false when numerator and denominator are equal", () => {
+  expect(isProperFraction(3, 3)).toEqual(false);
+});
