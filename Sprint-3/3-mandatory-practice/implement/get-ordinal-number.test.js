@@ -30,3 +30,12 @@ test("should return 'th' for numbers like 4, 5 and 10", () => {
     expect(getOrdinalNumber(5)).toEqual("5th");
     expect(getOrdinalNumber(10)).toEqual("10th");
   });
+
+
+// Case 5: I check that bigger numbers use their last digit to pick the ending.
+test("should use the last digit for numbers like 21, 22 and 23", () => {
+    expect(getOrdinalNumber(21)).toEqual("21st");
+    expect(getOrdinalNumber(22)).toEqual("22nd");
+    expect(getOrdinalNumber(23)).toEqual("23rd");
+    expect(getOrdinalNumber(101)).toEqual("101st");
+  });
